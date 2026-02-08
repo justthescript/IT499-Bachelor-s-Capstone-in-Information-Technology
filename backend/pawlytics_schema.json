@@ -1,0 +1,401 @@
+[
+  {
+    "name": "adopted_pets_with_microchips",
+    "description": null,
+    "args": [
+      {
+        "name": "start_date",
+        "type": {
+          "name": "Instant",
+          "kind": "SCALAR"
+        }
+      }
+    ],
+    "type": {
+      "name": "AdoptionsConnection",
+      "kind": "OBJECT"
+    }
+  },
+  {
+    "name": "export_organization_pet",
+    "description": null,
+    "args": [
+      {
+        "name": "organization_id",
+        "type": {
+          "name": null,
+          "kind": "NON_NULL"
+        }
+      },
+      {
+        "name": "organization_pet_id",
+        "type": {
+          "name": null,
+          "kind": "NON_NULL"
+        }
+      }
+    ],
+    "type": {
+      "name": "Exported_Organization_Pet",
+      "kind": "OBJECT"
+    }
+  },
+  {
+    "name": "organizationFosteredPets",
+    "description": null,
+    "args": [
+      {
+        "name": "filter",
+        "type": {
+          "name": "OrganizationFosteredPetsFilterInput",
+          "kind": "INPUT_OBJECT"
+        }
+      },
+      {
+        "name": "organization_id",
+        "type": {
+          "name": null,
+          "kind": "NON_NULL"
+        }
+      }
+    ],
+    "type": {
+      "name": "OrganizationFosteredPetsConnection",
+      "kind": "OBJECT"
+    }
+  },
+  {
+    "name": "organization_pet_applications",
+    "description": "Get applications (i.e. adoption, foster, volunteer, surrender)\n                                   submitted to an organization",
+    "args": [
+      {
+        "name": "application_type",
+        "type": {
+          "name": null,
+          "kind": "NON_NULL"
+        }
+      },
+      {
+        "name": "filter",
+        "type": {
+          "name": "PetApplicationFilterInput",
+          "kind": "INPUT_OBJECT"
+        }
+      },
+      {
+        "name": "organization_id",
+        "type": {
+          "name": null,
+          "kind": "NON_NULL"
+        }
+      }
+    ],
+    "type": {
+      "name": "PetApplicationConnection",
+      "kind": "OBJECT"
+    }
+  },
+  {
+    "name": "organization_pet_applications_airtable_offset",
+    "description": "Get applications (i.e. adoption, foster, volunteer, surrender)\n                                   submitted to an organization, use airtable offset to fetch paginated results.",
+    "args": [
+      {
+        "name": "airtable_offset",
+        "type": {
+          "name": "String",
+          "kind": "SCALAR"
+        }
+      },
+      {
+        "name": "application_type",
+        "type": {
+          "name": null,
+          "kind": "NON_NULL"
+        }
+      },
+      {
+        "name": "filter",
+        "type": {
+          "name": "PetApplicationFilterInput",
+          "kind": "INPUT_OBJECT"
+        }
+      },
+      {
+        "name": "organization_id",
+        "type": {
+          "name": null,
+          "kind": "NON_NULL"
+        }
+      }
+    ],
+    "type": {
+      "name": "PetApplicationConnection",
+      "kind": "OBJECT"
+    }
+  },
+  {
+    "name": "organization_pet_by_id",
+    "description": "Get a pet in an organization by Pet Id",
+    "args": [
+      {
+        "name": "id",
+        "type": {
+          "name": null,
+          "kind": "NON_NULL"
+        }
+      },
+      {
+        "name": "organization_id",
+        "type": {
+          "name": null,
+          "kind": "NON_NULL"
+        }
+      }
+    ],
+    "type": {
+      "name": "Organization_Pet",
+      "kind": "OBJECT"
+    }
+  },
+  {
+    "name": "organization_pets2",
+    "description": "Organization pets, optionally filtered and paginated.",
+    "args": [
+      {
+        "name": "filter",
+        "type": {
+          "name": "Input_PetFilter",
+          "kind": "INPUT_OBJECT"
+        }
+      },
+      {
+        "name": "next_token",
+        "type": {
+          "name": "String",
+          "kind": "SCALAR"
+        }
+      },
+      {
+        "name": "organization_id",
+        "type": {
+          "name": null,
+          "kind": "NON_NULL"
+        }
+      },
+      {
+        "name": "pagination",
+        "type": {
+          "name": "Input_Organization_Pet_Pagination",
+          "kind": "INPUT_OBJECT"
+        }
+      },
+      {
+        "name": "search",
+        "type": {
+          "name": "String",
+          "kind": "SCALAR"
+        }
+      }
+    ],
+    "type": {
+      "name": "OrganizationPetsConnection",
+      "kind": "OBJECT"
+    }
+  },
+  {
+    "name": "organization_pets_count",
+    "description": "TEMPORARY resolver that returns the number of organization pets",
+    "args": [
+      {
+        "name": "organization_id",
+        "type": {
+          "name": null,
+          "kind": "NON_NULL"
+        }
+      }
+    ],
+    "type": {
+      "name": null,
+      "kind": "NON_NULL"
+    }
+  },
+  {
+    "name": "organization_report_pet_events",
+    "description": "Organization Pet Event Report",
+    "args": [
+      {
+        "name": "as_of",
+        "type": {
+          "name": "Instant",
+          "kind": "SCALAR"
+        }
+      },
+      {
+        "name": "filter",
+        "type": {
+          "name": "Input_PetFilter",
+          "kind": "INPUT_OBJECT"
+        }
+      },
+      {
+        "name": "organization_id",
+        "type": {
+          "name": "UUID",
+          "kind": "SCALAR"
+        }
+      }
+    ],
+    "type": {
+      "name": null,
+      "kind": "NON_NULL"
+    }
+  },
+  {
+    "name": "organization_report_pets",
+    "description": "Organization Pet Reports",
+    "args": [
+      {
+        "name": "as_of",
+        "type": {
+          "name": "Instant",
+          "kind": "SCALAR"
+        }
+      },
+      {
+        "name": "filter",
+        "type": {
+          "name": "Input_PetFilter",
+          "kind": "INPUT_OBJECT"
+        }
+      },
+      {
+        "name": "organization_id",
+        "type": {
+          "name": "UUID",
+          "kind": "SCALAR"
+        }
+      }
+    ],
+    "type": {
+      "name": null,
+      "kind": "NON_NULL"
+    }
+  },
+  {
+    "name": "partner_pets",
+    "description": "List pets that have been collaborated on with the given partner (transfers, medical, ...)",
+    "args": [
+      {
+        "name": "next_token",
+        "type": {
+          "name": "String",
+          "kind": "SCALAR"
+        }
+      },
+      {
+        "name": "organization_id",
+        "type": {
+          "name": null,
+          "kind": "NON_NULL"
+        }
+      },
+      {
+        "name": "pagination",
+        "type": {
+          "name": "PartnerPetPaginationInput",
+          "kind": "INPUT_OBJECT"
+        }
+      },
+      {
+        "name": "partner_id",
+        "type": {
+          "name": null,
+          "kind": "NON_NULL"
+        }
+      }
+    ],
+    "type": {
+      "name": "PartnerPetsConnection",
+      "kind": "OBJECT"
+    }
+  },
+  {
+    "name": "pet_application_by_id",
+    "description": "",
+    "args": [
+      {
+        "name": "airtable_id",
+        "type": {
+          "name": null,
+          "kind": "NON_NULL"
+        }
+      },
+      {
+        "name": "application_type",
+        "type": {
+          "name": null,
+          "kind": "NON_NULL"
+        }
+      },
+      {
+        "name": "organization_id",
+        "type": {
+          "name": null,
+          "kind": "NON_NULL"
+        }
+      }
+    ],
+    "type": {
+      "name": "PetApplication",
+      "kind": "OBJECT"
+    }
+  },
+  {
+    "name": "pet_images",
+    "description": "Get images for a pet.",
+    "args": [
+      {
+        "name": "organization_pet_id",
+        "type": {
+          "name": null,
+          "kind": "NON_NULL"
+        }
+      }
+    ],
+    "type": {
+      "name": null,
+      "kind": "LIST"
+    }
+  },
+  {
+    "name": "publicOrganizationPets",
+    "description": null,
+    "args": [
+      {
+        "name": "filter",
+        "type": {
+          "name": "Input_PetFilter",
+          "kind": "INPUT_OBJECT"
+        }
+      },
+      {
+        "name": "organization_id",
+        "type": {
+          "name": null,
+          "kind": "NON_NULL"
+        }
+      },
+      {
+        "name": "pagination",
+        "type": {
+          "name": "Input_Organization_Pet_Pagination",
+          "kind": "INPUT_OBJECT"
+        }
+      }
+    ],
+    "type": {
+      "name": "PublicOrganizationPetsConnection",
+      "kind": "OBJECT"
+    }
+  }
+]
